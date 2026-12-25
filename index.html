@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Himnario La Luz Del Mundo y Biblia (RV1964)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/jpeg" href="icon.jpg">
+    <link rel="apple-touch-icon" href="icon.jpg">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Menú Principal -->
+    <div id="view-menu" class="view active">
+        <div class="menu-header">
+            <h1>Himnario La Luz Del Mundo<br>y Biblia (RV1964)</h1>
+            <button id="dark-mode-toggle" class="dark-toggle-btn" onclick="toggleDarkMode()" title="Modo oscuro">
+                <svg id="icon-moon" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg id="icon-sun" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </div>
+        
+        <!-- Tarjeta de recomendación del día -->
+        <div id="recommendCard" class="recommend-card" style="display:none;">
+            <div class="recommend-label" id="recommendLabel">💡 Recomendado para ti</div>
+            <div class="recommend-text" id="recommendText">Cargando...</div>
+            <div class="recommend-sub" id="recommendSub"></div>
+        </div>
+
+        <div class="menu-list">
+            <div class="timeline-line"></div>
+            
+            <div class="menu-item" onclick="openSearch('himnario')">
+                <div class="menu-icon icon-blue">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <div class="menu-text">
+                    <h2>Himnario</h2>
+                    <p>Búsqueda de alabanzas (Cantos Nuevos)</p>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="openSearch('indice')">
+                <div class="menu-icon icon-cyan">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                </div>
+                <div class="menu-text">
+                    <h2>Indice</h2>
+                    <p>Separados por temas</p>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="openSearch('nueva_era')">
+                <div class="menu-icon icon-light-blue">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                </div>
+                <div class="menu-text">
+                    <h2>Nueva Era</h2>
+                    <p>Adicionales</p>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="openSearch('antiguos')">
+                <div class="menu-icon icon-teal">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <div class="menu-text">
+                    <h2>Antiguos</h2>
+                    <p>Himnos eliminados</p>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="openBible()">
+                <div class="menu-icon icon-orange">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                <div class="menu-text">
+                    <h2>Santa Biblia</h2>
+                    <p>Antiguo y Nuevo Testamento (RV1960)</p>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="openFavorites()">
+                <div class="menu-icon icon-red">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </div>
+                <div class="menu-text">
+                    <h2>Favoritos</h2>
+                    <p>Cantos y versículos guardados</p>
+                </div>
+            </div>
+
+            <div class="menu-item" onclick="openSettings()">
+                <div class="menu-icon icon-gray">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </div>
+                <div class="menu-text">
+                    <h2>Configuración</h2>
+                    <p>Temas, colores y texto</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de Configuración -->
+    <div id="view-settings" class="view">
+        <div class="search-header">
+            <button class="icon-btn" onclick="goBack('view-menu')">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <span>Configuración</span>
+        </div>
+        
+        <div class="settings-card">
+            <div class="settings-header">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                Color del Tema
+            </div>
+            
+            <div class="color-picker" style="margin-top: 1rem;">
+                <div class="color-circle" data-color="#2a9d8f" style="background-color: #2a9d8f;"></div>
+                <div class="color-circle" data-color="#3a86ff" style="background-color: #3a86ff;"></div>
+                <div class="color-circle" data-color="#ff006e" style="background-color: #ff006e;"></div>
+                <div class="color-circle" data-color="#8338ec" style="background-color: #8338ec;"></div>
+                <div class="color-circle" data-color="#ffbe0b" style="background-color: #ffbe0b;"></div>
+                <!-- Círculo selector de color libre - rueda de colores -->
+                <div class="color-circle color-circle-random" id="circleCustom" onclick="document.getElementById('customColorInput').click()" title="Elige tu color personalizado">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"></path><path d="M3 21v-3l9-9"></path><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"></path></svg>
+                    <input type="color" id="customColorInput" style="position:absolute;width:0;height:0;opacity:0;pointer-events:none;" oninput="applyCustomColor(this.value)" onchange="applyCustomColor(this.value)">
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <div class="settings-header">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                Tipo de Fuente
+            </div>
+            <div style="margin-top:1rem;">
+                <label style="font-size:0.8rem; color:var(--text-muted); margin-left:0.5rem; background:var(--card-bg); padding:0 5px; position:relative; top:10px;">Estilo de Letra</label>
+                <select id="selectFont" class="font-select">
+                    <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI (Predeterminado)</option>
+                    <option value="'Raleway', sans-serif">Raleway</option>
+                    <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                    <option value="Arial, Helvetica, sans-serif">Arial</option>
+                    <option value="'Courier New', Courier, monospace">Courier New</option>
+                </select>
+            </div>
+            
+            <div class="settings-row" style="margin-top: 1rem; border:none; padding-bottom:0;">
+                <div style="font-weight:500; font-size:0.95rem;">Tamaño de la Fuente</div>
+                <div class="range-value" id="fontSizeValue">16 px</div>
+            </div>
+            <input type="range" id="sliderFontSize" class="range-slider" min="12" max="36" value="16">
+        </div>
+        <div class="settings-card about-card" style="margin-top: 1rem; text-align: center; padding: 1rem;">
+            <h3 class="about-title" style="font-size: 0.95rem; color: var(--text-color); margin-bottom: 0.5rem;">Acerca de la app</h3>
+            <p class="about-text" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem;"><strong>Himnario LLDM &amp; Biblia RV1964</strong> &middot; Versión 1.0</p>
+            <p class="about-text" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem;">Desarrollado por xByNey-Dev</p>
+            
+            <hr class="about-divider" style="border: 0; height: 1px; background: var(--divider-color); margin: 0.8rem 0;">
+            
+            <h3 class="about-subtitle" style="font-size: 0.9rem; color: var(--text-color); margin: 0.5rem 0 0.3rem 0;">📢 Canal de difusión de WhatsApp</h3>
+            <p class="about-text" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem; line-height: 1.4;">Entérate de las últimas novedades, mejoras y actualizaciones de la app antes que nadie.</p>
+            
+            <a href="https://whatsapp.com/channel/0029VbCuDdT9Gv7RnMLbmR3X" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="none">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                </svg>
+                Unirme al canal de difusión
+            </a>
+        </div>
+    </div>
+
+    <!-- Buscador / Indice -->
+    <div id="view-search" class="view">
+        <div class="search-header">
+            <button class="icon-btn" onclick="goBack('view-menu')">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <span id="searchTitle">Buscar alabanzas</span>
+        </div>
+        <div class="search-bar-container" id="searchBarContainer">
+            <div class="search-input-wrapper">
+                <input type="text" id="searchInput" placeholder="Número o Título">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+        </div>
+        
+        <!-- Loading spinner -->
+        <div id="loading" style="display:none; text-align:center; padding: 2rem; color: var(--text-muted);">
+            Cargando himnos...
+        </div>
+
+        <div class="hymn-list" id="hymnList">
+            <!-- Los resultados se llenarán con JS -->
+        </div>
+    </div>
+
+    <!-- Vista de Favoritos -->
+    <div id="view-favorites" class="view">
+        <div class="search-header">
+            <button class="icon-btn" onclick="goBack('view-menu')">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <span>Mis Favoritos</span>
+        </div>
+        <div class="testament-tabs">
+            <button id="tab-fav-hymns" class="tab-btn active" onclick="switchFavTab('hymns')">Himnario Todos</button>
+            <button id="tab-fav-bible" class="tab-btn" onclick="switchFavTab('bible')">Biblia</button>
+        </div>
+        <div class="hymn-list" id="favList"></div>
+    </div>
+
+    <!-- Vista de Himno -->
+    <div id="view-hymn" class="view">
+        <div class="hymn-container">
+            <div class="hymn-header">
+                <button class="icon-btn" id="btnHymnBack" onclick="goBack('view-search')" style="position: absolute; left: 1rem; top: 1rem; color: inherit; z-index: 10;">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                </button>
+                <button class="icon-btn" id="btnHymnFav" onclick="toggleHymnFav()" style="position: absolute; right: 1rem; top: 1rem; color: inherit; z-index: 10;">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <h2 id="hymnTitle" class="hymn-title">TÍTULO</h2>
+                <p id="hymnTheme" class="hymn-theme">TEMA</p>
+                <button id="langToggle" class="lang-btn" style="display:none; margin-top: 0.8rem; border-radius: 20px; font-weight: 500;">Ver en Inglés</button>
+            </div>
+            
+            
+
+            <div id="hymnContent" class="hymn-content">
+                <!-- La letra se llenará con JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Vistas de la Biblia -->
+    <div id="view-bible-books" class="view">
+        <div class="search-header">
+            <button class="icon-btn" onclick="goBack('view-menu')">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <span>Santa Biblia</span>
+        </div>
+        
+        <div class="testament-tabs">
+            <button id="tab-old" class="tab-btn active" onclick="switchTestament('old')">Antiguo Testamento</button>
+            <button id="tab-new" class="tab-btn" onclick="switchTestament('new')">Nuevo Testamento</button>
+        </div>
+
+        <div class="search-bar-container">
+            <div class="search-input-wrapper">
+                <input type="text" id="bibleSearchInput" placeholder="Buscar libro...">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+        </div>
+        <div id="bibleLoading" style="display:none; text-align:center; padding: 2rem; color: var(--text-muted);">
+            Cargando Biblia...
+        </div>
+        <div class="hymn-list" id="bibleBookList"></div>
+    </div>
+
+    <div id="view-bible-chapters" class="view">
+        <div class="search-header">
+            <button class="icon-btn" onclick="goBack('view-bible-books')">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <span id="bibleBookTitle">Libro</span>
+        </div>
+        <div class="chapter-grid" id="bibleChapterList"></div>
+    </div>
+
+    <div id="view-bible-read" class="view">
+        <div class="search-header" style="position: sticky; top:0; z-index:10;">
+            <button class="icon-btn" id="btnBibleReadBack" onclick="goBack('view-bible-chapters')">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <span id="bibleReadTitle">Génesis 1</span>
+        </div>
+        <div class="bible-read-container" id="bibleReadContent"></div>
+    </div>
+
+    <div id="toast" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.8); color:#fff; padding:10px 20px; border-radius:20px; z-index:9999; font-size:0.9rem;">
+        Mensaje
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

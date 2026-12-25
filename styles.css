@@ -1,0 +1,569 @@
+:root {
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #888888;
+    --primary-color: #42d4f4;
+    --coro-bg: #f5f5f5;
+    --divider-color: #eeeeee;
+    
+    --icon-blue: #6b7280;
+    --icon-cyan: #6b7280;
+    --icon-light-blue: #6b7280;
+    --icon-teal: #6b7280;
+    --icon-orange: #6b7280;
+    --icon-red: #6b7280;
+    --icon-gray: #6b7280;
+}
+
+body.dark-mode {
+    --bg-color: #000000;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --coro-bg: #2c2c2c;
+    --divider-color: #333333;
+    
+    --icon-blue: #333333;
+    --icon-cyan: #333333;
+    --icon-light-blue: #333333;
+    --icon-teal: #333333;
+    --icon-orange: #333333;
+    --icon-red: #333333;
+    --icon-gray: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { font-size: var(--base-font-size, 16px); } 
+body {
+    font-family: var(--font-family, 'Roboto', sans-serif);
+    font-size: 1rem;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Manejo de vistas (SPA) */
+.view {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+}
+.view.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* VISTA: MENÚ PRINCIPAL */
+.view {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--bg-color);
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    min-height: 100vh;
+}
+
+body.dark-mode .view {
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+#view-menu {
+    padding: 2rem;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+}
+
+.menu-header h1 {
+    font-weight: 300;
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--text-color);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: var(--text-color);
+}
+
+.menu-list {
+    position: relative;
+    padding-left: 20px;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 43px; 
+    top: 30px;
+    bottom: 30px;
+    width: 1px;
+    background-color: #ddd;
+    z-index: 1;
+}
+body.dark-mode .timeline-line { background-color: #555; }
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.menu-item:last-child {
+    margin-bottom: 0;
+}
+
+.menu-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--header-text-color);
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+body.dark-mode .menu-icon { border: 1px solid #555; }
+
+.icon-blue { background-color: var(--icon-blue); }
+.icon-cyan { background-color: var(--icon-cyan); }
+.icon-light-blue { background-color: var(--icon-light-blue); }
+.icon-teal { background-color: var(--icon-teal); }
+.icon-orange { background-color: var(--icon-orange); }
+.icon-red { background-color: var(--icon-red); }
+.icon-gray { background-color: var(--icon-gray); }
+
+.menu-text h2 {
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin-bottom: 0.2rem;
+}
+
+.menu-text p {
+    font-weight: 300;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* VISTA: BUSCADOR */
+.search-header {
+    background-color: var(--primary-color);
+    color: var(--header-text-color);
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.search-header .icon-btn {
+    color: var(--header-text-color);
+    margin-right: 1rem;
+    padding: 0;
+}
+
+.search-bar-container {
+    padding: 1rem;
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+body.dark-mode .search-input-wrapper {
+    background: #333;
+    border-color: #555;
+}
+
+.search-input-wrapper input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    font-size: 1rem;
+    color: var(--text-color);
+    background: transparent;
+}
+
+.search-input-wrapper svg {
+    color: #888;
+}
+
+
+/* Resultados de busqueda e items de lista */
+.search-result {
+    padding: 1rem;
+    border-bottom: 1px solid var(--divider-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.search-result:active {
+    background-color: rgba(0,0,0,0.05);
+}
+body.dark-mode .search-result:active {
+    background-color: rgba(255,255,255,0.05);
+}
+.hymn-list {
+    list-style: none;
+}
+.hymn-list-item {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--divider-color);
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    transition: background-color 0.15s;
+}
+.hymn-list-item:active {
+    background-color: rgba(0,0,0,0.04);
+}
+body.dark-mode .hymn-list-item:active {
+    background-color: rgba(255,255,255,0.06);
+}
+
+/* VISTA: HIMNO */
+.hymn-header {
+    background-color: var(--primary-color);
+    color: var(--header-text-color);
+    padding: 1.2rem 4rem; /* Leave space on left and right for absolute buttons */
+    position: relative;
+    min-height: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.hymn-header .icon-btn {
+    color: var(--header-text-color);
+}
+.hymn-container {
+    padding: 0; /* Removing padding so the header spans full width, we will pad the content instead */
+}
+.hymn-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--header-text-color); /* Title is now inside the colored header */
+}
+.hymn-theme {
+    font-size: 0.8rem;
+    color: var(--header-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0; /* It's in the header, no need for huge bottom margin */
+}
+.hymn-content {
+    text-align: center;
+    padding: 0 1.5rem; /* Re-add padding to the content area */
+}
+
+.hymn-content {
+    text-align: center;
+    line-height: 1.8;
+    font-size: 1rem;
+    text-align: center;
+}
+.estrofa-block {
+    margin-bottom: 1.5rem;
+}
+.estrofa-number {
+    display: block;
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0 auto 0.6rem auto;
+    font-size: 1.1rem;
+}
+.coro-block {
+    margin-bottom: 1.5rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--coro-bg);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+.coro-label {
+    display: block;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+}
+.hymn-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+.lang-btn {
+    background: var(--header-btn-bg);
+    border: 1px solid var(--header-btn-border);
+    color: var(--header-text-color);
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* VISTA: BIBLIA */
+.testament-tabs {
+    display: flex;
+    justify-content: center;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--divider-color);
+}
+.tab-btn {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    background: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    padding: 1rem;
+}
+.chapter-grid .chapter-item {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.7rem;
+    border: 1px solid var(--divider-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.chapter-grid .chapter-item:active {
+    background: var(--primary-color);
+    color: var(--header-text-color);
+}
+.bible-read-container {
+    padding: 1rem 1.5rem;
+}
+.verse {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+}
+.verse-num {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-right: 0.4rem;
+    font-size: 0.85em;
+}
+
+/* VISTA: CONFIGURACION */
+.settings-header {
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+.settings-card {
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.settings-row {
+    margin-bottom: 1.5rem;
+}
+.settings-row label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+.font-select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--divider-color);
+    border-radius: 4px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+.range-slider {
+    width: 100%;
+    cursor: pointer;
+}
+.range-value {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+}
+
+/* Selector de colores */
+.color-picker {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.color-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+}
+.color-circle:hover {
+    transform: scale(1.15);
+}
+.color-circle.active {
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--text-color);
+    transform: scale(1.15);
+}
+.color-circle-random {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px dashed var(--text-muted);
+    background: var(--card-bg);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, color 0.2s, border-color 0.2s;
+}
+.color-circle-random:hover {
+    color: var(--text-color);
+    border-color: var(--text-color);
+}
+.color-circle-random:hover {
+    transform: scale(1.15);
+}
+
+/* Boton de modo oscuro */
+.dark-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.3rem;
+    color: var(--header-text-color);
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+}
+.dark-toggle-btn:hover {
+    color: var(--header-text-color);
+}
+
+/* === TARJETA DE RECOMENDACION === */
+.recommend-card {
+    margin: 0 0 1.2rem 0;
+    padding: 0.9rem 1.1rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, color-mix(in srgb, var(--primary-color) 70%, #000) 100%);
+    border-radius: 14px;
+    color: var(--header-text-color);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    animation: fadeIn 0.5s ease;
+}
+.recommend-label {
+    font-size: 0.72rem;
+    opacity: 0.85;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--header-text-color);
+}
+.recommend-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+    color: var(--header-text-muted);
+}
+.recommend-sub {
+    font-size: 0.92rem;
+    opacity: 1;
+    font-style: italic;
+    line-height: 1.6;
+    white-space: pre-line;
+    border-left: 3px solid var(--header-recommend-border);
+    padding-left: 0.7rem;
+    margin-top: 0.4rem;
+    color: var(--header-text-color);
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 0.7rem;
+    width: 100%;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    color: white;
+}
+.whatsapp-btn svg {
+    fill: currentColor; /* Just outline phone icon */
+}
